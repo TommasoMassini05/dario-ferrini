@@ -16,12 +16,13 @@
   <meta property="og:image" content="https://tommasomassini05.github.io/dario-ferrini/img/pagine/anteprima-link.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Dario Ferrini", "url": "https://tommasomassini05.github.io/dario-ferrini/", "inLanguage": "it", "about": {"@type": "Person", "name": "Dario Ferrini", "jobTitle": "Pittore", "birthDate": "1915-11-09", "birthPlace": "Reggello (Firenze)", "deathDate": "1993", "deathPlace": "Firenze"}}</script>
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/carattere.css">
   <link rel="stylesheet" href="css/stile.css">
 </head>
 <body>
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header>
+  <header id="testata">
     <a class="nome" href="index.html">Dario Ferrini</a>
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principale"><ul>
@@ -35,18 +36,22 @@
   </header>
   <main id="contenuto">
     <div class="parete">
-      <div class="fila"><a class="quadro" href="dipinti.html" style="--l:45.5"><img src="img/pagine/autoritratto-1977.webp" width="400" height="528" alt="Autoritratto, 1977, Olio su tela"></a><a class="quadro" href="dipinti.html" style="--l:101.8"><img src="img/opere/piccole/dipinto-cg-389-umanita.webp" width="441" height="520" alt="Umanità, 1967, dipinto"></a><a class="quadro" href="dipinti.html" style="--l:105"><img src="img/opere/piccole/dipinto-cg-344-paesaggio-informale.webp" width="520" height="440" alt="Paesaggio informale, 1965, dipinto"></a><a class="quadro" href="dipinti.html" style="--l:81.7"><img src="img/opere/piccole/dipinto-cg-197-la-ciminiera.webp" width="447" height="520" alt="La ciminiera, 1975, dipinto"></a><a class="quadro" href="dipinti.html" style="--l:68.5"><img src="img/opere/piccole/dipinto-cg-50-giovinetta.webp" width="396" height="520" alt="Giovinetta, 1984, dipinto"></a></div>
+      <div class="scorri" id="scorri" role="group" aria-label="Alcuni dipinti scelti a caso"><noscript><a class="opera" href="dipinti.html" style="--l:101.8"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" alt="Umanità, 1967, dipinto"></a></noscript></div>
       <div class="sotto">
         <div><h1>Dario Ferrini</h1><p class="motto">Nell&#x27; arte il riflesso di una vita...</p></div>
-        <div><blockquote class="dedica"><p>A mio padre che, nella sua pittura,<br>ha espresso le fragilità e, paradossalmente,<br>la dignità della vita umana.</p><cite>Giovanni Ferrini</cite></blockquote><p class="nota">A sinistra sulla parete: &quot;Autoritratto&quot;, 1977 - Olio su tela</p></div>
+        <div class="targa"><p id="targa"></p><div class="comandi" hidden><button type="button" id="prima" aria-label="Dipinto precedente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="ferma" aria-label="Ferma lo scorrimento"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="dopo" aria-label="Dipinto successivo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
       </div>
     </div>
+    <section class="omaggio">
+      <figure><img src="img/pagine/autoritratto-1977.webp" width="400" height="528" alt="Autoritratto, 1977, Olio su tela" loading="lazy"><figcaption>&quot;Autoritratto&quot;, 1977 - Olio su tela</figcaption></figure>
+      <blockquote class="dedica"><p>A mio padre che, nella sua pittura, <br>ha espresso le fragilità e, paradossalmente, <br>la dignità della vita umana.</p><cite>Giovanni Ferrini</cite></blockquote>
+    </section>
     <section>
-      <div class="testa"><h2>Dipinti</h2><a class="link" href="dipinti.html">Tutti i dipinti</a></div>
-      <div class="scala" data-opere="dipinti" data-home></div>
+      <div class="testa"><h2>Dipinti</h2><a class="link" href="dipinti.html">Tutti i 548 dipinti</a></div>
+      <div class="temi"><a href="dipinti.html?tema=Ritratti%20e%20figure" style="--r:0.848"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" loading="lazy" alt=""><span><b>Ritratti e figure</b> 426</span></a><a href="dipinti.html?tema=Autoritratti" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-145-autoritratto.webp" width="447" height="520" loading="lazy" alt=""><span><b>Autoritratti</b> 18</span></a><a href="dipinti.html?tema=Paesaggi%20e%20nature%20morte" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-197-la-ciminiera.webp" width="447" height="520" loading="lazy" alt=""><span><b>Paesaggi e nature morte</b> 74</span></a><a href="dipinti.html?tema=Astratti" style="--r:1.182"><img src="img/opere/grandi/dipinto-cg-344-paesaggio-informale.webp" width="520" height="440" loading="lazy" alt=""><span><b>Astratti</b> 31</span></a></div>
     </section>
     <section class="disegni">
-      <div class="testa"><h2>Disegni</h2><a class="link" href="disegni.html">Tutti i disegni</a></div>
+      <div class="testa"><h2>Disegni</h2><a class="link" href="disegni.html">Tutti i 290 disegni</a></div>
       <div class="scala" data-opere="disegni" data-home></div>
     </section>
     <section class="vita">

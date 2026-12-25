@@ -14,12 +14,13 @@
   <meta property="og:url" content="https://tommasomassini05.github.io/dario-ferrini/opere.html">
   <meta property="og:image" content="https://tommasomassini05.github.io/dario-ferrini/img/pagine/anteprima-link.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/carattere.css">
   <link rel="stylesheet" href="css/stile.css">
 </head>
 <body>
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header>
+  <header id="testata">
     <a class="nome" href="index.html">Dario Ferrini</a>
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principale"><ul>
@@ -35,9 +36,12 @@
     <section>
       <h1>Opere</h1>
       <div class="ingressi">
-        <a href="dipinti.html"><span class="cornice"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" alt="Umanità, 1967, dipinto"></span><b>Dipinti</b></a>
-        <a href="disegni.html"><span class="cornice"><img src="img/opere/grandi/disegno-cg-80-autoritratto.webp" width="368" height="520" alt="Autoritratto, 1959, disegno"></span><b>Disegni</b></a>
+        <a href="dipinti.html"><span class="cornice"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" alt="Umanità, 1967, dipinto"></span><b>Dipinti</b><small>548 opere</small></a>
+        <a href="disegni.html"><span class="cornice"><img src="img/opere/grandi/disegno-cg-80-autoritratto.webp" width="368" height="520" alt="Autoritratto, 1959, disegno"></span><b>Disegni</b><small>290 opere</small></a>
       </div>
+    </section>
+    <section class="sottile"><h2>Dipinti per tema</h2>
+      <div class="temi"><a href="dipinti.html?tema=Ritratti%20e%20figure" style="--r:0.848"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" loading="lazy" alt=""><span><b>Ritratti e figure</b> 426</span></a><a href="dipinti.html?tema=Autoritratti" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-145-autoritratto.webp" width="447" height="520" loading="lazy" alt=""><span><b>Autoritratti</b> 18</span></a><a href="dipinti.html?tema=Paesaggi%20e%20nature%20morte" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-197-la-ciminiera.webp" width="447" height="520" loading="lazy" alt=""><span><b>Paesaggi e nature morte</b> 74</span></a><a href="dipinti.html?tema=Astratti" style="--r:1.182"><img src="img/opere/grandi/dipinto-cg-344-paesaggio-informale.webp" width="520" height="440" loading="lazy" alt=""><span><b>Astratti</b> 31</span></a></div>
     </section>
   </main>
   <footer>
