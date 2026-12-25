@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disegni - Dario Ferrini</title>
+  <meta name="description" content="Galleria dei disegni di Dario Ferrini.">
+  <link rel="stylesheet" href="css/carattere.css">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header>
+    <a class="nome" href="index.html">Dario Ferrini</a>
+    <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Menu principale"><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="biografia.html">Biografia</a></li>
+      <li><a href="opere.html" aria-current="true">Opere</a></li>
+      <li><a href="mostre.html">Mostre</a></li>
+      <li><a href="critica.html">Critica</a></li>
+      <li><a href="contatti.html">Contatti</a></li>
+    </ul></nav>
+  </header>
+  <main id="contenuto">
+    <section>
+      <div class="schede"><a href="dipinti.html">Dipinti</a><a href="disegni.html" aria-current="page">Disegni</a></div>
+      <div class="testa"><div><h1>Disegni</h1><p class="nota">Le opere sono in proporzione reale tra loro, quando le misure sono note. Clicca su un'opera per ingrandirla.</p></div><p class="nota" id="conta" aria-live="polite"></p></div>
+      <div id="filtri"><div class="tendine"><span><label for="dimensione">Dimensioni</label><select id="dimensione" name="dimensione" autocomplete="off"><option value="">Tutte</option><option value="piccole">Piccole, fino a 40 cm</option><option value="medie">Medie, da 41 a 70 cm</option><option value="grandi">Grandi, oltre 70 cm</option></select></span><span><label for="formato">Formato</label><select id="formato" name="formato" autocomplete="off"><option value="">Tutti</option><option>Orizzontale</option><option>Verticale</option></select></span><span><label for="colore">Colore</label><select id="colore" name="colore" autocomplete="off"><option value="">Tutti</option><option>Bianco e nero</option><option>A colori</option></select></span><span><label for="periodo">Periodo</label><select id="periodo" name="periodo" autocomplete="off"><option value="">Tutti</option><option>Dagli esordi agli anni 60</option><option>Anni 70</option><option>Anni 80</option><option>Senza data</option></select></span><span><label for="raccolta">Raccolta</label><select id="raccolta" name="raccolta" autocomplete="off"><option value="">Tutte</option><option>Collezione privata</option><option>Catalogo generale</option></select></span><button type="button" class="link" id="azzera" hidden>Azzera filtri</button></div></div>
+      <noscript><p>Per vedere la galleria bisogna attivare JavaScript.</p></noscript>
+      <div class="scala galleria grandi" data-opere="disegni"></div>
+      <p id="vuoto" hidden>Nessuna opera con questi filtri.</p>
+    </section>
+  </main>
+  <footer>
+    <a class="nome" href="index.html">Dario Ferrini</a>
+    <ul><li><a href="biografia.html">Biografia</a></li><li><a href="opere.html">Opere</a></li><li><a href="mostre.html">Mostre</a></li><li><a href="critica.html">Critica</a></li><li><a href="contatti.html">Contatti</a></li></ul>
+    <a href="mailto:g.ferrini@libero.it">g.ferrini@libero.it</a>
+    <p class="diritti">© Dario Ferrini, tutti i diritti riservati</p>
+  </footer>
+  <script src="js/opere.js"></script>
+  <script src="js/sito.js"></script>
+</body>
+</html>
