@@ -1,0 +1,254 @@
+/* Pareti dipinte, colate, volo, quadri appesi.
+   Si appoggia a stile.css. Ogni sezione ha una parete: basta cambiare data-muro nell'HTML. */
+:root{--parete:#d9a012;--parete-testo:#17110c;--parete-titolo:#17110c;--tinta:#14100e;--titoli:"Protest Strike","Arial Black",Impact,sans-serif;--molla:cubic-bezier(.2,1.5,.4,1);--via:cubic-bezier(.7,0,.2,1)}
+[data-muro]{background-color:var(--muro);color:var(--testo);--fuoco:var(--blu)}
+[data-muro=nero],[data-muro=tinta],#vista{--muro:#14100e;--testo:#f6ead3;--tenue:#c9bba4;--blu:#f5b93a;--pavimento:#4a4038}
+[data-muro=tinta]{--muro:var(--tinta)}
+[data-muro=rosso]{--muro:#c02a14;--testo:#fff1da;--tenue:#ffe6d3;--blu:#ffe08a;--pavimento:#e2705a}
+[data-muro=ocra]{--muro:#e3a416;--testo:#17110c;--tenue:#45320a;--blu:#7d1409;--pavimento:#b07c08}
+[data-muro=carta]{--muro:#e9dec9;--testo:#17120e;--tenue:#564b40;--blu:#ab1f0e;--pavimento:#c7b79a}
+[data-muro=blu]{--muro:#1b3f86;--testo:#f6ead3;--tenue:#d0d8ec;--blu:#ffcb45;--pavimento:#4b69a8}
+[data-muro=verde]{--muro:#0c4a4f;--testo:#f6ead3;--tenue:#c0d6d2;--blu:#ffbe55;--pavimento:#397277}
+[data-muro=parete]{--muro:var(--parete);--testo:var(--parete-testo);--tenue:var(--parete-testo);--blu:var(--parete-testo);--pavimento:color-mix(in srgb,var(--parete-testo) 35%,transparent)}
+
+html{background:#14100e;scroll-behavior:auto}
+body{background:#14100e;color:#f6ead3}
+section{position:relative;padding-block:clamp(84px,11vw,170px)}
+h1,h2,.testa h2{font-family:var(--titoli);font-weight:400;letter-spacing:-.005em;line-height:.88}
+h2{font-size:clamp(54px,9vw,150px)}
+section h1{font-size:clamp(68px,15.5vw,250px);line-height:.84}
+main ::selection{background:var(--testo);color:var(--muro)}
+.salta:focus{z-index:99}
+.solo-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Testata: prende il colore della parete che ha sotto */
+#testata{border:0;transition:background-color .6s,color .4s;z-index:20;padding-block:8px}
+#testata .nome{font:400 26px/1 var(--titoli)}
+nav a{position:relative}nav a:hover,nav a[aria-current]{color:inherit;text-decoration:none}
+nav a::after{content:"";position:absolute;left:-6px;right:-6px;bottom:7px;height:7px;background:currentColor;clip-path:polygon(0 45%,8% 12%,31% 28%,55% 0,79% 24%,100% 8%,97% 62%,74% 88%,48% 66%,22% 100%,3% 80%);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--via)}
+nav a:hover::after,nav a[aria-current]::after{transform:none}
+
+/* Link principali: una pennellata piena */
+.link{position:relative;z-index:0;color:var(--muro);padding:12px 26px;min-height:54px;text-decoration:none;font-size:18px;margin-top:26px}
+.link::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--testo);clip-path:polygon(1.5% 14%,14% 4%,37% 10%,62% 1%,86% 8%,99% 3%,97.5% 38%,100% 71%,98% 94%,78% 90%,55% 99%,29% 92%,9% 98%,0 84%,2% 52%);transition:clip-path .4s var(--molla),background-color .25s}
+.link:hover::before{background:var(--blu);clip-path:polygon(0 4%,17% 11%,40% 2%,60% 9%,84% 0,97% 12%,100% 46%,98% 80%,100% 99%,80% 97%,52% 91%,31% 100%,12% 90%,1% 97%,0 48%)}
+button.link{color:var(--muro);cursor:pointer}.torna{padding-left:20px}.torna::before{width:auto;height:auto;border:0;transform:none;margin:0}
+
+/* Colate di colore tra una parete e l'altra */
+.colata{position:absolute;top:-1px;left:0;width:100%;height:240px;z-index:4;pointer-events:none;fill:var(--sopra);transition:fill .9s;overflow:visible}
+
+/* ---- Apertura */
+.parete{--cm:auto;position:relative;padding:0;background:var(--parete);transition:background-color .9s,color .9s;overflow:hidden}
+.parete:not(.vita){display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1.32fr) minmax(0,1fr);gap:0 3vw;height:calc(100svh - 60px);min-height:560px;padding:0 var(--lato) clamp(20px,4svh,44px)}
+.parete>*{position:relative;z-index:1}
+.parete .sotto{display:contents}.parete .sotto>*{position:relative;z-index:1}
+.parete .sotto>div:first-child{grid-area:1/1;align-self:center}
+.parete:not(.vita) h1{font-size:min(17.4vw,38svh);line-height:.8;margin-left:-.02em;color:var(--parete-titolo);transition:color .9s;cursor:default;user-select:none}
+.parete h1 span{display:block;width:max-content}
+.parete .motto{margin-top:clamp(18px,4svh,44px);font-size:clamp(20px,1.9vw,28px);font-weight:500}
+.parete .targa{grid-area:2/1/3/3;min-height:64px;align-items:end}
+.parete .targa p{min-height:0;color:inherit}.parete .targa b{color:inherit}
+.scorri{grid-area:1/2;height:auto;display:block;padding:0;overflow:visible;margin-block:clamp(18px,4svh,44px)}
+.scorri .opera{position:absolute;inset:0;width:auto;opacity:0;transition:opacity .9s;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;pointer-events:none}
+.scorri .attivo{opacity:1;pointer-events:auto}
+.scorri .opera button{width:auto;height:100%;max-width:100%;aspect-ratio:var(--r);display:block;max-height:100%}
+.scorri .opera button:has(img[width]){height:min(100%,calc((100vw - 2*var(--lato) - 3vw)*.431/var(--r)))}
+.scorri .opera img{height:100%;object-fit:fill;box-shadow:0 2px 3px #0006,0 24px 40px -12px #0009}
+.comandi button{width:52px;height:52px;transition:transform .3s var(--molla)}.comandi button:hover{color:inherit;transform:scale(1.3) rotate(-6deg)}
+
+/* ---- Dedica */
+.omaggio{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:100svh}
+.omaggio .dedica{font:400 clamp(34px,5vw,84px)/1.02 var(--titoli)}.omaggio .dedica cite{font:500 20px/1.4 "Hanken Grotesk Variable",Arial,sans-serif}
+.omaggio figure{max-width:480px}
+.vivo .p{opacity:.2;transition:opacity .45s}.vivo .p.on{opacity:1}
+
+/* ---- Volo tra i dipinti */
+.volo{padding:0;height:440vh}
+.palco{position:sticky;top:0;height:100svh;overflow:clip;perspective:900px;display:grid;place-items:center}
+#volo{position:absolute;left:50%;top:50%;width:0;height:0}
+#volo .opera{position:absolute;left:0;top:0;width:calc(var(--l)*var(--u));visibility:hidden;margin:0}
+.palco{--u:min(.27vw,.46svh)}
+#volo .opera button{width:100%;transform:translate(-50%,-50%)}#volo img{width:100%;box-shadow:0 12px 40px #000a}#volo figcaption{display:none}
+.centro{position:relative;z-index:50;text-align:center;pointer-events:none}.centro .link{pointer-events:auto}
+.centro h2{font-size:clamp(90px,21vw,360px);text-shadow:0 0 60px #14100ecc}
+
+/* ---- Quadri appesi */
+.appesi>h2{padding:0 var(--lato) clamp(30px,4vw,60px)}
+.appesi{padding:0}.appesi .temi{margin:0;gap:0}
+.temi a{flex:1 1 0;padding:clamp(120px,19svh,190px) clamp(14px,2vw,34px) 44px;display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:100svh;transition:flex-grow .7s var(--via)}
+.temi a:hover,.temi a:focus-visible{flex-grow:1.45}
+.temi a:focus-visible{outline-offset:-8px}
+.gancio{display:block;position:relative;z-index:2;transform-origin:50% -90px;width:82%;max-width:340px;margin-inline:auto}
+.gancio svg{position:absolute;left:0;bottom:100%;width:100%;height:90px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2}
+.gancio img{box-shadow:0 26px 36px -10px #0008}
+.temi b{font:400 clamp(28px,3.1vw,54px)/.95 var(--titoli);transition:none}.temi a:hover b{color:var(--testo);text-decoration:none}
+.temi a>span:last-child{margin:0;font-size:19px}
+
+/* ---- Disegni */
+.disegni{overflow:clip}.disegni>*{position:relative;z-index:1}.disegni>.colata{position:absolute;z-index:4}.disegni>.carbone{position:absolute;z-index:0}
+.carbone{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.carbone.fisso{position:fixed;z-index:0}
+.disegni .scala{--cm:clamp(1.8px,.4vw,8px);margin-top:clamp(40px,6vw,90px);justify-content:space-between}.disegni .scala .opera:last-child{margin-left:auto}
+.disegni .nota,.disegni figcaption{color:var(--tenue)}
+.scopri{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scopri path{fill:none;stroke:#fff;stroke-linejoin:round}
+.da-scoprire{opacity:0}.scoperta{animation:ombra .5s}
+.avvolge{display:block;position:relative}
+@keyframes ombra{from{box-shadow:0 0 0 #0000}}
+.opera button{position:relative}
+
+/* ---- Vita */
+.vita{align-items:center}.vita img{width:100%}
+[data-pagina=index] .vita{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+[data-pagina=index] .vita .avvolge{max-width:440px;rotate:-4deg}
+[data-pagina=index] .vita p{font-size:19px;max-width:36em}
+
+/* ---- Mostre e critica in Home */
+.due{border:0}
+[data-pagina=index] .due{padding-bottom:clamp(60px,7vw,110px);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+[data-pagina=index] .due .cit{font:400 clamp(30px,3.9vw,64px)/1.04 var(--titoli);margin:34px 0 0}.cit cite{font:500 18px/1.4 "Hanken Grotesk Variable",Arial,sans-serif;margin-top:20px}
+.critici{font-size:19px;margin-top:34px}
+.nastri{overflow:clip;padding-bottom:clamp(70px,9vw,140px)}
+.nastro{display:flex;width:max-content;font:400 clamp(64px,11vw,190px)/1.02 var(--titoli);white-space:nowrap}
+.nastro span{padding-right:.35em}.nastro span:nth-child(even){color:var(--blu)}
+
+/* ---- Fondo */
+footer{padding-top:clamp(110px,13vw,200px);position:relative;color:var(--testo)}
+footer .firma{font:400 clamp(60px,16.6vw,300px)/.84 var(--titoli);width:100%;margin:0 0 30px;white-space:nowrap}
+.diritti{color:var(--tenue)}footer a:not(.firma):hover{color:var(--blu)}
+.l{display:inline-block;will-change:auto}.parola{display:inline-block;white-space:nowrap}
+.vivo .entrano .l{animation:cade .8s var(--molla) backwards;animation-delay:calc(var(--i)*38ms)}
+.vivo .aspetta .l{opacity:0}
+@keyframes cade{from{opacity:0;transform:translateY(-.9em) rotate(calc((var(--i) - 3)*9deg)) scale(1.3)}40%{opacity:1}}
+
+/* ---- Gallerie */
+.schede{margin-bottom:34px}.schede a{font-size:19px;text-decoration:none}.schede a[aria-current]{border-bottom:4px solid var(--blu)}
+.testa h1{margin-bottom:22px}
+.galleria{perspective:1400px}
+select,input[type=search]{background:transparent;border:0;border-bottom:3px solid var(--testo)}select option{background:var(--muro);color:var(--testo)}
+input::placeholder{color:var(--tenue);opacity:1}
+.filtri{align-items:center;gap:6px 22px}
+.filtri button{border:0;font:400 clamp(21px,1.9vw,30px)/1.1 var(--titoli);transition:transform .3s var(--molla),color .2s}.filtri button:hover{transform:translateY(-4px) rotate(-2deg)}
+.filtri button[aria-pressed=true]{font-weight:400;color:var(--blu)}
+[data-muro=tinta]{transition:background-color .7s}
+.galleria figcaption{transition:opacity .3s}
+.vivo .galleria .attesa{opacity:0}
+.vivo .galleria .appende{animation:appende .9s cubic-bezier(.2,1.25,.4,1) backwards;animation-delay:var(--d)}
+@keyframes appende{from{opacity:0;transform:translateY(130px) rotate(var(--g)) scale(.8)}45%{opacity:1}}
+.galleria .opera img{transition:transform .5s var(--molla),box-shadow .4s}
+.galleria .opera button:hover img{box-shadow:0 2px 3px #0006,0 34px 50px -14px #000c}
+.disegni .opera button:hover img{transform:rotate(-1.5deg) scale(1.04)}
+
+/* ---- Opere */
+.ingressi{margin-top:clamp(40px,6vw,90px)}
+.cornice{background:none;position:relative;aspect-ratio:1;padding:12%;display:grid;place-items:center}
+.cornice img{position:absolute;width:62%;height:auto;aspect-ratio:auto;box-shadow:0 14px 30px #000a;transition:transform .7s var(--molla);transform:rotate(calc(var(--k)*5deg)) translate(calc(var(--k)*5%),calc(var(--k)*var(--k)*1.2%))}
+.ingressi a:hover .cornice img,.ingressi a:focus-visible .cornice img{transform:rotate(calc(var(--k)*13deg)) translate(calc(var(--k)*26%),calc(var(--k)*var(--k)*3%)) scale(1.03)}
+.ingressi b{font:400 clamp(46px,8.5vw,140px)/.9 var(--titoli);text-decoration:none}.ingressi a:hover b{color:var(--blu)}.ingressi small{font-size:20px}.ingressi b,.ingressi small{position:relative;z-index:2}
+
+/* ---- Biografia */
+.intera{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}
+.intera h1{margin-left:-24vw;margin-bottom:.35em;position:relative;z-index:1;font-size:clamp(68px,17vw,270px)}
+.intera p{font-size:clamp(20px,1.75vw,27px);line-height:1.42;max-width:33em}.intera p:first-of-type{font:400 clamp(34px,4.4vw,70px)/1 var(--titoli);margin-bottom:40px}
+.vita.intera p+p{margin-top:26px}
+.intera .avvolge{position:sticky;top:110px;margin-top:clamp(150px,21vw,340px);rotate:-3deg}.intera .avvolge img{position:static}
+
+/* ---- Mostre */
+.anni li,.premi li{align-items:center;padding:16px 0}
+.voci li{position:relative;border-color:var(--pavimento)}
+.anni li::before,.decennio a::before{content:"";position:absolute;inset:-1px -16px;background:var(--testo);clip-path:polygon(0 6%,18% 0,46% 5%,71% 1%,100% 8%,99% 52%,100% 95%,77% 100%,49% 95%,24% 100%,1% 93%,.6% 50%);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--via);z-index:0}
+.anni li>*,.decennio a>*{position:relative;z-index:1;transition:color .25s,transform .45s var(--via)}
+.anni b,.premi b{font:400 clamp(26px,2.9vw,46px)/1 var(--titoli);text-align:right}
+@media(hover:hover){.anni li:hover::before,.decennio a:hover::before{transform:none}.anni li:hover>*,.decennio a:hover>*,.decennio a:hover .che *,.decennio a:hover .quante{color:var(--muro);text-decoration:none}.anni li:hover span,.decennio a:hover .che{transform:translateX(14px)}}
+[data-pagina=mostre] .due h2{font-size:clamp(46px,5.6vw,92px)}
+[data-pagina=mostre] .vita{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}[data-pagina=mostre] .vita .cit{font:400 clamp(28px,3.4vw,54px)/1.05 var(--titoli);margin-top:34px}
+.vivo .sale{opacity:0}.vivo .salito{animation:sale .7s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:var(--d)}
+@keyframes sale{from{opacity:0;transform:translateY(46px) rotate(1.6deg)}}
+
+/* ---- Critica */
+.apre .avvolge{width:clamp(150px,20vw,290px);flex:none}.apre .avvolge img{width:100%}
+body:not([data-pagina=index]) main>section:first-child:not(.parete){padding-top:clamp(44px,5.5vw,90px)}
+.critica h1{font-size:clamp(56px,11vw,180px)}
+.decennio{border-color:var(--testo)}.decennio h3{font:400 clamp(34px,3.6vw,58px)/1 var(--titoli)}
+.decennio a{position:relative}.anno{font:400 26px/1 var(--titoli);color:var(--testo)}
+#recensioni .lungo{font:600 clamp(22px,2.2vw,30px)/1.2 "Hanken Grotesk Variable",Arial,sans-serif}
+.schermata h2:not(.lungo){font-size:clamp(46px,7vw,110px);margin-bottom:28px}
+.linguette a{font:400 24px/1 var(--titoli)}.linguette a[aria-current]{font-weight:400}
+.critica .nomi li>span:first-child{font:400 clamp(22px,2.1vw,34px)/1 var(--titoli)}
+.intesta h1{font-size:clamp(44px,7vw,112px);line-height:.92}
+.fogli{background:none;gap:clamp(40px,6vw,90px)}.fogli img{box-shadow:0 2px 3px #0004,0 30px 50px -20px #0009}
+.fogli .opera:nth-child(odd){rotate:-1deg}.fogli .opera:nth-child(even){rotate:1.2deg}
+.volante{position:fixed;left:0;top:0;width:270px;max-height:360px;object-fit:cover;object-position:top;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 30px 60px #0009;background:#fff}
+.volante.su{opacity:1}
+
+/* ---- Contatti */
+.vita.parete{min-height:calc(100svh - 60px);padding:clamp(40px,6vw,90px) var(--lato) 150px;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);color:var(--parete-testo)}
+.vita.parete h1{color:var(--parete-titolo);font-size:clamp(68px,14.5vw,230px);width:max-content;max-width:100%}
+.vita.parete .recapito a{color:inherit}.recapito{font-size:clamp(21px,2.9vw,42px);font-weight:600}
+.vita.parete figure img{width:auto;max-width:100%;max-height:66svh}
+.vita.parete figcaption{color:inherit}
+
+/* ---- Schermo intero */
+#vista{background:var(--vista);color:var(--testo);transition:background-color .6s}
+#vista[open]{animation:apre .35s}@keyframes apre{from{background-color:transparent}}
+.lettura .foglio{background:none}#vista button{transition:transform .3s var(--molla)}#vista button:hover{transform:scale(1.25)}
+#vista{--vista:#14100e}
+
+/* ---- Sipario e pennello */
+#sipario{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}#sipario path{fill:none;stroke-width:21}
+.arriva body::before{content:"";position:fixed;inset:0;z-index:89;background:var(--sipario,#c02a14);animation:sicuro 0s 2.5s forwards}@keyframes sicuro{to{visibility:hidden}}
+.pennello{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50% 46% 52% 48%;background:#fff;mix-blend-mode:difference;z-index:95;pointer-events:none;opacity:0;transition:opacity .3s}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .volo{height:auto}.palco{position:relative}
+}
+
+@media(max-width:820px){
+ html{scroll-padding-top:70px}
+ #testata .nome{font-size:24px}#menu-btn{min-width:64px;text-align:right}
+ nav#menu.aperto{inset:60px 0 0}#menu li{border:0}#menu a{font:400 15vw/1 var(--titoli);min-height:0;padding:9px 0;width:max-content}
+ .vivo #menu.aperto li{animation:sale .5s cubic-bezier(.2,.9,.3,1) backwards}
+ #menu li:nth-child(2){animation-delay:.05s!important}#menu li:nth-child(3){animation-delay:.1s!important}#menu li:nth-child(4){animation-delay:.15s!important}#menu li:nth-child(5){animation-delay:.2s!important}#menu li:nth-child(6){animation-delay:.25s!important}
+ .parete:not(.vita){grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding-top:14px;padding-bottom:18px}
+ .parete .sotto>div:first-child{grid-area:1/1}.parete .targa{grid-area:3/1;display:flex;min-height:0;align-items:center}
+ .parete:not(.vita) h1{font-size:min(31vw,19svh)}.parete .motto{margin-top:12px;font-size:19px}
+ .scorri{grid-area:2/1;min-height:0;margin-block:18px}
+ .scorri .opera{width:auto}.scorri .opera button:has(img[width]){height:min(100%,calc((100vw - 2*var(--lato))/var(--r)))}
+ .targa p{font-size:15px;line-height:1.35}.comandi button{width:44px}
+ section h1{font-size:clamp(60px,23vw,150px)}
+ h2{font-size:clamp(54px,17vw,110px)}
+ .omaggio{min-height:0}.omaggio figure{max-width:300px}.omaggio .dedica{font-size:clamp(34px,10.4vw,64px)}
+ .volo{height:330vh}.palco{--u:min(.62vw,.4svh)}.centro h2{font-size:27vw}
+ .appesi .temi{gap:0}.temi a{min-height:0;padding:104px 16px 28px;gap:24px;display:flex;grid-row:auto}.temi b{font-size:clamp(24px,7vw,40px)}
+ .disegni .scala{display:grid}
+ [data-pagina=index] .vita,[data-pagina=index] .due,[data-pagina=mostre] .vita,.intera,.vita.parete,.omaggio{grid-template-columns:minmax(0,1fr)}
+ [data-pagina=index] .vita .avvolge,.intera .avvolge{max-width:250px}
+ .intera h1{margin-left:0;font-size:22vw}.intera{display:flex;flex-direction:column-reverse}.intera .avvolge{position:relative;top:0;margin:10px 0 0 16px}
+ .critica h1{font-size:18.5vw}.testa h1{font-size:25vw}
+ .ingressi{grid-template-columns:minmax(0,1fr);gap:60px}.cornice{aspect-ratio:1.1}.cornice img{width:52%}
+ #filtri .filtri button{border:0;padding:0 4px;color:var(--tenue)}#filtri .filtri button[aria-pressed=true]{background:none;color:var(--blu)}
+ .altri summary{color:var(--testo)}
+ footer .firma{font-size:16.2vw}.apre .avvolge{display:none}.anni b{max-width:4.8em}
+ .vita.parete{padding-top:30px}.vita.parete h1{font-size:23vw}.vita.parete figure{max-width:none;order:2}.vita.parete figure img{max-height:50svh}
+ .anni li{gap:14px}.nastro{font-size:18vw}
+ .linguette a{font-size:22px}.anno{font-size:22px}
+}
+
+/* ---- Pulsante semplice accanto a quello pieno */
+.vie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+.salto{min-height:48px;display:inline-flex;align-items:center;color:inherit;font-weight:600;font-size:17px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;cursor:pointer}
+.salto:hover{color:var(--blu)}.vie .link{margin-top:0}
+
+/* ---- Chiedi di quest'opera */
+.chiedi{grid-area:4/1/5/4;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 24px}.chiedi[hidden]{display:none}
+.chiedi .link{margin:0;font-size:16px;min-height:48px;padding:8px 22px}
+#vista .chiedi .salto{width:auto;height:auto;display:inline-flex;font-size:16px}#vista .chiedi .salto:hover{transform:none}
+@media(min-width:821px){#vista[open]{grid-template-rows:48px minmax(0,1fr) auto auto}}
+@media(max-width:820px){#vista[open]{grid-template-rows:48px minmax(0,1fr) auto auto 56px}.chiedi{grid-area:4/1/5/3;justify-content:flex-start}#vista .prec{grid-area:5/1}#vista .succ{grid-area:5/2}}
+
+/* ---- Hai un suo quadro? */
+.invito,.segnala{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px 6vw;align-items:end}
+.invito h2,.segnala h2{font-size:clamp(50px,7.4vw,124px)}.invito p,.segnala p{font-size:clamp(19px,1.5vw,23px);line-height:1.45;max-width:32em}
+.segnala{align-items:start;scroll-margin-top:60px}.segnala h2+p{margin-top:28px}
+.segnala ul{margin:0 0 24px;padding:0;list-style:none;font-size:clamp(19px,1.5vw,23px);line-height:1.4}.segnala li{padding:16px 0;border-bottom:2px solid var(--pavimento)}.segnala .vie{margin-top:26px}
+@media(max-width:820px){.invito,.segnala{grid-template-columns:minmax(0,1fr)}}

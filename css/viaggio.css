@@ -1,0 +1,132 @@
+/* Il viaggio nella Home: soglie (si entra in un autoritratto) e stanze (un periodo).
+   Le pareti in img/viaggio/ sono ritagli ingranditi dei suoi dipinti di quel periodo.
+   Senza animazioni ogni parte resta leggibile, una sotto l'altra. */
+[data-muro=verdone]{--muro:#2c4a3c;--testo:#f6ead3;--tenue:#c9d6c4;--blu:#ffbe55;--pavimento:#4d6c5c}
+[data-muro=sera]{--muro:#26384a;--testo:#f6ead3;--tenue:#c6d0d8;--blu:#ffa14a;--pavimento:#4a5d70}
+[data-muro=notte]{--muro:#141c2c;--testo:#f6ead3;--tenue:#c3c6cf;--blu:#f0a27a;--pavimento:#36415a}
+[data-muro=anni50]{--muro:#b98549;--testo:#17110c;--tenue:#2c1f10;--blu:#6b1206;--pavimento:#8a5e2c}
+[data-muro=anni60]{--muro:#5a2810;--testo:#fbe9cd;--tenue:#ecd0ae;--blu:#ffc04a;--pavimento:#8f4f2b}
+[data-muro=anni70]{--muro:#e06a45;--testo:#170c08;--tenue:#2e130a;--blu:#4d0a04;--pavimento:#a94526}
+[data-muro=anni80]{--muro:#1b1517;--testo:#f6ead3;--tenue:#d3c3b0;--blu:#ff8a4d;--pavimento:#4e3b36}
+[data-muro=anni90]{--muro:#2c0f0c;--testo:#fbe6d0;--tenue:#dcbcaa;--blu:#ff9a62;--pavimento:#6a3329}
+.stanza,.folla .palco,.abbracci .palco,.volo .palco{background-size:cover;background-position:center}
+[data-muro=anni50].stanza{background-image:url(../img/viaggio/parete-50.webp)}
+.folla .palco{background-image:url(../img/viaggio/parete-60.webp)}
+.abbracci .palco{background-image:url(../img/viaggio/parete-70.webp)}
+.volo .palco{background-image:url(../img/viaggio/parete-80.webp)}
+[data-muro=anni90].stanza{background-image:linear-gradient(#2c0f0c99,#2c0f0c99),url(../img/viaggio/parete-90.webp)}
+
+.viaggio .palco{position:relative;top:0;min-height:100svh;height:auto;overflow:clip;display:grid;place-items:center;perspective:none}
+.viaggio .volo .palco{perspective:900px}
+.viaggio h2{font-size:clamp(60px,11.5vw,200px);overflow-wrap:break-word}
+.viaggio .testo p{font-size:clamp(19px,1.6vw,25px);line-height:1.42;max-width:30em;margin-top:22px}
+.viaggio .testo .fonte{font-size:17px;margin-top:10px}
+.viaggio .quando{font:400 clamp(26px,2.6vw,42px)/1 var(--titoli)!important;margin:0 0 14px!important;color:var(--blu)}
+.viaggio .cit{margin:0}.viaggio .cit p{font:400 clamp(32px,4.6vw,78px)/1.04 var(--titoli);max-width:18em}
+.viaggio .cit a{color:inherit}.viaggio .cit a:hover{color:var(--blu)}
+.viaggio .vita{scroll-margin-top:60px}
+
+/* Prologo */
+.prologo{min-height:92svh;display:flex;flex-direction:column;justify-content:center}
+.prologo p{font-size:clamp(21px,2vw,30px);margin-top:30px;max-width:26em}
+
+/* Linea degli anni */
+.binario{display:none}
+.vivo .binario{display:flex;flex-direction:column;position:fixed;right:max(1.2vw,8px);top:50%;transform:translateY(-50%);z-index:15;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;padding:10px 8px 10px 14px}
+.vivo .binario.su{opacity:1;visibility:visible}
+.binario a{color:inherit;text-decoration:none;font:400 15px/1 var(--titoli);min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:flex-end;opacity:.8;transform-origin:right;transition:transform .3s var(--molla),opacity .3s}
+.binario a:hover,.binario a[aria-current]{opacity:1;text-decoration:none}.binario a[aria-current]{transform:scale(1.55)}
+
+/* Soglia: un autoritratto */
+.soglia{padding:0}.soglia .palco{padding:clamp(24px,5svh,60px) var(--lato)}
+.cifra{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(150px,42vw,900px)/.8 var(--titoli);color:var(--pavimento);margin:0;user-select:none}
+.ritratto{position:relative;z-index:1}
+.ritratto .opera{--alto:min(70svh,calc(78vw/var(--r)))}
+.ritratto button{height:var(--alto);width:calc(var(--alto)*var(--r))}
+.ritratto img{width:100%;height:100%;display:block;box-shadow:0 30px 60px -12px #000b}
+.ritratto figcaption{color:var(--testo);text-align:center}
+.velo{display:none}
+.vivo .soglia{height:160svh}.vivo .soglia .palco{position:sticky;height:100svh}
+.vivo .velo{display:block;position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;background:var(--velo,#14100e) center/cover}
+.vivo .ritratto .opera{transform-origin:var(--ex) var(--ey)}
+/* l'immagine è impaginata più grande e rimpicciolita, così entrando resta nitida */
+.vivo .ritratto button{overflow:visible}
+.vivo .ritratto .opera.dentro{will-change:transform}
+
+/* Stanze con le opere appese */
+.stanza>*+*{margin-top:clamp(60px,8vw,140px)}.stanza>.link{margin-top:50px}
+.appunti.scala{--cm:clamp(2px,.36vw,7px);justify-content:space-between;gap:clamp(50px,6vw,110px) 4vw}
+.appunti.dipinti{--cm:clamp(1.8px,.32vw,6px);align-items:flex-start}
+.appunti .opera:nth-child(3n+2){margin-top:7vw}
+.appunti figcaption{color:var(--tenue)}
+
+/* Materia in movimento: il quadro riempie lo schermo, a pennellate */
+.materia{padding:0}.materia .palco{justify-items:start;padding:var(--lato)}
+.mare{position:absolute;inset:0;overflow:hidden}.mare:not(:first-child){display:none}
+.mare i{position:absolute;left:-6%;width:112%;background-repeat:no-repeat;will-change:transform}
+.materia .testo{position:relative;z-index:2;padding:clamp(24px,3.4vw,56px) clamp(24px,4vw,70px);margin-left:calc(var(--lato)*-1);padding-left:var(--lato);max-width:min(100vw,1000px);isolation:isolate}
+.materia .testo::before{content:"";position:absolute;inset:0;z-index:-1;background:#0d0c10;clip-path:polygon(0 3%,31% 0,62% 4%,92% 1%,97% 12%,94% 27%,100% 41%,95% 58%,99% 74%,93% 90%,71% 97%,44% 95%,20% 100%,0 96%)}
+.materia h2{font-size:clamp(52px,8.4vw,140px)}
+.onda{position:absolute;right:var(--lato);bottom:28px;z-index:2;margin:0;background:#0d0c10;padding:8px 14px;font-size:16px}
+.vivo .materia{height:270svh}.vivo .materia .palco{position:sticky;height:100svh}.vivo .mare:not(:first-child){display:block}.vivo .materia .testo{align-self:end}
+.parola-critica{min-height:80svh;display:grid;align-items:center}
+
+/* Umanità: la folla, spalla a spalla */
+.folla{padding:0}.folla .palco{padding:var(--lato)}
+.fila{display:grid;gap:40px;width:100%}
+.gente{display:flex;flex-wrap:wrap;gap:0;align-items:flex-end}
+.gente .opera{--alto:clamp(200px,34svh,420px);margin:0;width:calc(var(--alto)*var(--r))}.gente button{height:var(--alto);width:calc(var(--alto)*var(--r))}.gente img,.stretta img{width:100%;height:100%;display:block}
+.gente figcaption{display:none}
+.vivo .folla{height:300svh}.vivo .folla .palco{position:sticky;height:100svh;padding:0;place-items:center start}
+.vivo .fila{display:flex;align-items:center;width:max-content;height:100%;gap:0;padding-top:56px;will-change:transform}
+.vivo .fila .testo{width:min(88vw,860px);padding:0 5vw 0 var(--lato);flex:none}
+.vivo .gente{flex-wrap:nowrap;height:100%;align-items:flex-end}
+.vivo .gente .opera{--alto:74svh;flex:none}.vivo .gente .opera:nth-child(even){--alto:64svh}.vivo .gente .opera:nth-child(3n){--alto:80svh}
+.vivo .gente button{transform-origin:50% 100%}
+
+/* Maternità: i quadri si stringono */
+.abbracci{padding:0}.abbracci .palco{padding:var(--lato);gap:40px}
+.stretta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.stretta .opera{--alto:clamp(180px,30svh,340px);margin:0}.stretta button{height:var(--alto);width:calc(var(--alto)*var(--r))}.stretta figcaption{display:none}.stretta img{box-shadow:0 20px 40px -10px #0009}
+.vivo .abbracci{height:270svh}.vivo .abbracci .palco{position:sticky;height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:70px 20px}
+.vivo .stretta{position:relative;display:block;width:100%;height:100%}
+.vivo .stretta .opera{position:absolute;left:50%;top:50%;--alto:min(50svh,34vw);visibility:hidden}
+.vivo .stretta button{position:absolute;transform:translate(-50%,-50%)}
+.abbracci h2{font-size:clamp(56px,8.6vw,150px)}
+
+/* Anni 80 */
+.vivo .viaggio .volo .palco{position:sticky;height:100svh}.vivo .viaggio .volo{height:340svh}
+.centro .quando{text-shadow:0 0 20px #14100e}
+
+/* Lo sguardo: gli autoritratti sovrapposti, con gli occhi nello stesso punto */
+.sguardo{padding:0}
+.volti{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:80px var(--lato)}
+.volto{margin:0;width:min(40vw,210px)}.volto span{display:block;position:relative;aspect-ratio:.8;overflow:hidden}
+.volto img{position:absolute;max-width:none;width:var(--w);height:auto;left:var(--x);top:var(--y)}
+.volto figcaption{color:var(--testo);font:400 26px/1 var(--titoli)}
+.vivo .sguardo{height:420svh}.vivo .sguardo .palco{position:sticky;height:100svh}
+.vivo .volti{display:block;position:relative;padding:0;height:min(92svh,112vw);aspect-ratio:.8;margin-top:40px}
+.vivo .volto{position:absolute;inset:0;width:auto;opacity:0}
+.vivo .volto span{height:100%;aspect-ratio:auto;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 48%,#000 52%,#0000 98%);mask:radial-gradient(ellipse 50% 50% at 50% 48%,#000 52%,#0000 98%)}
+.vivo .volto figcaption{position:absolute;left:50%;bottom:3svh;transform:translateX(-50%);font-size:clamp(70px,11vw,170px);margin:0;text-shadow:0 0 40px #14100e,0 0 10px #14100e}
+.fine{text-align:center;min-height:60svh;display:grid;place-content:center;justify-items:center;padding-top:40px}.fine p{font:400 clamp(34px,5vw,80px)/1 var(--titoli)}
+
+.appesi>.testa{padding:clamp(70px,9vw,140px) var(--lato) clamp(40px,5vw,80px)}
+
+@media(max-width:820px){
+ .vivo .binario{right:0;left:0;top:auto;bottom:0;transform:none;flex-direction:row;justify-content:space-between;padding:0 10px env(safe-area-inset-bottom);}
+ .binario a{justify-content:center;transform-origin:center}.binario a[aria-current]{transform:scale(1.35)}
+ .viaggio h2{font-size:clamp(52px,17vw,110px)}
+ .cifra{font-size:50vw;align-items:start;padding-top:3svh}
+ .ritratto .opera{--alto:min(62svh,calc(80vw/var(--r)))}
+ .appunti .opera:nth-child(3n+2){margin-top:0}
+ .materia h2{font-size:14.5vw}.onda{bottom:64px;right:0;font-size:15px}.vivo .materia .testo{align-self:center}
+ .vivo .folla{height:340svh}.vivo .fila{padding:56px 0 48px}.vivo .fila .testo{width:100vw}
+ .vivo .gente .opera{--alto:62svh}.vivo .gente .opera:nth-child(even){--alto:54svh}.vivo .gente .opera:nth-child(3n){--alto:67svh}
+ .vivo .abbracci .palco{grid-template:auto minmax(0,1fr)/minmax(0,1fr);padding-block:80px 60px;gap:0}
+ .vivo .stretta .opera{--alto:min(38svh,66vw)}
+ .vivo .volti{height:min(74svh,120vw)}.vivo .volto figcaption{bottom:-9svh;font-size:24vw}
+}
+
+.viaggio [tabindex],#viaggio,#dopo-il-viaggio{outline:0}
+.viaggio .stanza>.cit{margin-top:clamp(90px,11vw,190px)}

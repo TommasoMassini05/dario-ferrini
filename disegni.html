@@ -17,10 +17,12 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/carattere.css">
   <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/effetti.css">
+  <script>try{if(sessionStorage.sipario&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.style.setProperty("--sipario",sessionStorage.sipario);document.documentElement.classList.add("arriva")}}catch(e){}</script>
 </head>
-<body>
+<body data-pagina="disegni">
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header id="testata">
+  <header id="testata" data-muro="carta">
     <a class="nome" href="index.html">Dario Ferrini</a>
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principale"><ul>
@@ -33,7 +35,7 @@
     </ul></nav>
   </header>
   <main id="contenuto">
-    <section>
+    <section data-muro="carta">
       <div class="schede"><a href="dipinti.html">Dipinti</a><a href="disegni.html" aria-current="page">Disegni</a></div>
       <div class="testa"><div><h1>Disegni</h1><p class="nota"><span class="largo">Le opere sono in proporzione reale tra loro, quando le misure sono note. </span>Clicca su un'opera per ingrandirla.</p></div><p class="nota" id="conta" aria-live="polite"></p></div>
       <div id="filtri"><details class="altri" open><summary>Filtri <span id="attivi"></span></summary><div class="tendine"><span><label for="cerca">Cerca</label><input type="search" id="cerca" placeholder="Titolo o anno" autocomplete="off"></span><span><label for="dimensione">Dimensioni</label><select id="dimensione" name="dimensione" autocomplete="off"><option value="">Tutte</option><option value="piccole">Piccole, fino a 40 cm</option><option value="medie">Medie, da 41 a 70 cm</option><option value="grandi">Grandi, oltre 70 cm</option></select></span><span><label for="formato">Formato</label><select id="formato" name="formato" autocomplete="off"><option value="">Tutti</option><option>Orizzontale</option><option>Verticale</option></select></span><span><label for="colore">Colore</label><select id="colore" name="colore" autocomplete="off"><option value="">Tutti</option><option>Bianco e nero</option><option>A colori</option></select></span><span><label for="periodo">Periodo</label><select id="periodo" name="periodo" autocomplete="off"><option value="">Tutti</option><option>Dagli esordi agli anni 60</option><option>Anni 70</option><option>Anni 80</option><option>Senza data</option></select></span><span><label for="raccolta">Raccolta</label><select id="raccolta" name="raccolta" autocomplete="off"><option value="">Tutte</option><option>Collezione privata</option><option>Catalogo generale</option></select></span><button type="button" class="link" id="azzera" hidden>Azzera filtri</button></div></details></div>
@@ -41,14 +43,20 @@
       <div class="scala galleria grandi" data-opere="disegni"></div>
       <p id="vuoto" hidden>Nessuna opera con questi filtri.</p>
     </section>
+  <section class="invito" data-muro="verde" data-colata>
+      <h2>Hai un suo quadro?</h2>
+      <div><p>Se hai un dipinto o un disegno di Dario Ferrini, una foto e i dati che conosci aiutano a completare il catalogo.</p><a class="link" href="contatti.html#hai-un-suo-quadro">Come segnalarlo</a></div>
+    </section>
   </main>
-  <footer>
-    <a class="nome" href="index.html">Dario Ferrini</a>
+  <footer data-muro="nero" data-colata>
+    <a class="nome firma" href="index.html">Dario Ferrini</a>
     <ul><li><a href="biografia.html">Biografia</a></li><li><a href="opere.html">Opere</a></li><li><a href="mostre.html">Mostre</a></li><li><a href="critica.html">Critica</a></li><li><a href="contatti.html">Contatti</a></li></ul>
     <a href="mailto:g.ferrini@libero.it">g.ferrini@libero.it</a>
     <p class="diritti">© Dario Ferrini, tutti i diritti riservati</p>
   </footer>
   <script src="js/opere.js"></script>
+  <script src="js/tinte.js"></script>
   <script src="js/sito.js"></script>
+  <script src="js/effetti.js"></script>
 </body>
 </html>

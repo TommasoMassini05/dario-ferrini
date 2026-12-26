@@ -19,10 +19,13 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/carattere.css">
   <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/effetti.css">
+  <link rel="stylesheet" href="css/viaggio.css">
+  <script>try{if(sessionStorage.sipario&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.style.setProperty("--sipario",sessionStorage.sipario);document.documentElement.classList.add("arriva")}}catch(e){}</script>
 </head>
-<body>
+<body data-pagina="index">
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header id="testata">
+  <header id="testata" data-muro="parete">
     <a class="nome" href="index.html">Dario Ferrini</a>
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principale"><ul>
@@ -35,26 +38,25 @@
     </ul></nav>
   </header>
   <main id="contenuto">
-    <div class="parete">
-      <div class="scorri" id="scorri" role="group" aria-label="Alcuni dipinti scelti a caso"><noscript><a class="opera" href="dipinti.html" style="--l:101.8"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" alt="Umanità, 1967, dipinto"></a></noscript></div>
+    <div class="parete" data-muro="parete">
+      <div class="scorri" id="scorri" role="group" aria-label="Alcuni dipinti"><noscript><a class="opera" href="dipinti.html" style="--l:101.8"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" alt="Umanità, 1967, dipinto"></a></noscript></div>
       <div class="sotto">
-        <div><h1>Dario Ferrini</h1><p class="motto">Nell&#x27; arte il riflesso di una vita...</p></div>
+        <div><h1><span>Dario</span> <span>Ferrini</span></h1><p class="motto">Nell&#x27; arte il riflesso di una vita...</p><a class="link" href="#viaggio">Inizia il viaggio</a></div>
         <div class="targa"><p id="targa"></p><div class="comandi" hidden><button type="button" id="prima" aria-label="Dipinto precedente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="ferma" aria-label="Ferma lo scorrimento"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="dopo" aria-label="Dipinto successivo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
       </div>
     </div>
-    <section class="omaggio">
+    <section class="omaggio" data-muro="verde" data-colata>
       <figure><img src="img/pagine/autoritratto-1977.webp" width="400" height="528" alt="Autoritratto, 1977, Olio su tela" loading="lazy"><figcaption>&quot;Autoritratto&quot;, 1977 - Olio su tela</figcaption></figure>
       <blockquote class="dedica"><p>A mio padre che, nella sua pittura, <br>ha espresso le fragilità e, paradossalmente, <br>la dignità della vita umana.</p><cite>Giovanni Ferrini</cite></blockquote>
     </section>
-    <section>
-      <div class="testa"><h2>Dipinti</h2><a class="link" href="dipinti.html">Tutti i 548 dipinti</a></div>
-      <div class="temi"><a href="dipinti.html?tema=Ritratti%20e%20figure" style="--r:0.848"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" loading="lazy" alt=""><span><b>Ritratti e figure</b> 426</span></a><a href="dipinti.html?tema=Autoritratti" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-145-autoritratto.webp" width="447" height="520" loading="lazy" alt=""><span><b>Autoritratti</b> 18</span></a><a href="dipinti.html?tema=Paesaggi%20e%20nature%20morte" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-197-la-ciminiera.webp" width="447" height="520" loading="lazy" alt=""><span><b>Paesaggi e nature morte</b> 74</span></a><a href="dipinti.html?tema=Astratti" style="--r:1.182"><img src="img/opere/grandi/dipinto-cg-344-paesaggio-informale.webp" width="520" height="440" loading="lazy" alt=""><span><b>Astratti</b> 31</span></a></div>
-    </section>
-    <section class="disegni">
-      <div class="testa"><h2>Disegni</h2><a class="link" href="disegni.html">Tutti i 290 disegni</a></div>
-      <div class="scala" data-opere="disegni" data-home></div>
-    </section>
-    <section class="vita">
+    <div class="viaggio" id="viaggio">
+      <nav class="binario" aria-label="Periodi del viaggio"><a href="#t50"><span class="solo-voce">Vai al </span>1950</a><a href="#t60"><span class="solo-voce">Vai al </span>1960</a><a href="#t67"><span class="solo-voce">Vai al </span>1967</a><a href="#t70"><span class="solo-voce">Vai al </span>1970</a><a href="#t80"><span class="solo-voce">Vai al </span>1980</a><a href="#t90"><span class="solo-voce">Vai al </span>1990</a></nav>
+      <section class="prologo" data-muro="nero" data-colata>
+        <h2>Viaggio nella sua pittura</h2>
+        <p>Dagli anni 50 agli anni 90, entrando nei suoi autoritratti.</p>
+        <p class="vie"><a class="link" href="#t50">Comincia</a><a class="salto" href="#dopo-il-viaggio">Salta il viaggio</a></p>
+      </section>
+      <section class="vita" data-muro="ocra" data-colata>
       <img src="img/pagine/biografia.webp" width="254" height="304" alt="Fotografia in bianco e nero" loading="lazy">
       <div><h2>Biografia</h2>
       <p>Nasce a Reggello (Firenze) il 9 Novembre 1915.</p>
@@ -62,18 +64,116 @@
       <p>Questa esperienza, in un ambiente difficile e severo, è destinata a segnare il suo animo e a trovare riscontro, con quadri e disegni,  nel suo futuro di artista.</p>
       <a class="link" href="biografia.html">Leggi tutta la biografia</a></div>
     </section>
-    <section class="due">
+      <section class="soglia" data-muro="verdone" data-dopo="anni50" data-colata id="t50">
+        <div class="palco">
+          <p class="cifra" aria-hidden="true">1957</p>
+          <div class="ritratto" data-scelte="dipinto-cg-145-autoritratto" style="--ex:38%;--ey:26%;--r:0.860"></div>
+          <div class="velo" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="stanza" data-muro="anni50">
+        <div class="testo"><p class="quando">Anni 50</p><h2>Montedomini</h2>
+          <p>Nel 1951 inaugura la sua prima mostra personale alla Galleria “Vigna Nuova” di Firenze.</p>
+          <p>Montedomini, l’istituto della sua adolescenza, dà il titolo a 28 disegni del catalogo.</p></div>
+        <div class="appunti scala" data-scelte="disegno-cg-172-montedomini disegno-cp-54-montedomini disegno-cp-111-montedomini disegno-cp-40-montedomini disegno-cg-173-montedomini disegno-cg-174-montedomini"></div>
+        <blockquote class="cit"><p>Dario Ferrini è uno di quei rari pittori che riversano intera nella propria arte la loro umanità, la loro personalità totale.</p><cite>Silvano Giannelli, 17 aprile 1956. <a href="critica.html#1956-umanita-di-dario-ferrini">Leggi l’articolo</a></cite></blockquote>
+        <div class="appunti dipinti scala" data-scelte="dipinto-cg-146-maternita dipinto-cg-473-la-paura dipinto-cg-365-figura-sotto-il-sole"></div>
+        <a class="link" href="dipinti.html?cerca=195">I 24 dipinti degli anni 50</a>
+      </section>
+      <section class="materia" data-muro="nero" id="t60" data-colata>
+        <div class="palco"><div class="mare" data-img="img/opere/grandi/dipinto-cg-344-paesaggio-informale.webp" data-did="Paesaggio informale, 1965"></div><div class="mare" data-img="img/opere/grandi/dipinto-cg-339-paesaggio-informale.webp" data-did="Paesaggio informale, 1965"></div><div class="mare" data-img="img/opere/grandi/dipinto-cg-450-materia-in-movimento.webp" data-did="Materia in movimento, 1963"></div><div class="mare" data-img="img/opere/grandi/dipinto-cg-336-informale.webp" data-did="Informale, 1964"></div>
+          <div class="testo"><p class="quando">1961 – 1966</p><h2>Materia in movimento</h2>
+          <p>Il volto scompare: in questi anni 24 dipinti su 30 sono astratti e nel catalogo non c’è nessun autoritratto dipinto.</p>
+          <a class="link" href="dipinti.html?tema=Astratti">Tutti gli astratti</a></div>
+          <p class="onda" aria-hidden="true"></p></div>
+      </section>
+      <section class="parola-critica" data-muro="nero">
+        <blockquote class="cit"><p>Perchè questa non è soltanto una mostra di tele definite, ripeto; è piuttosto la tua passione e la tua scommessa intera di uomo…</p><cite>Silvano Giannelli, lettera per la mostra al “Fiore”, 1961. <a href="critica.html#1961-il-fiore-galleria-darte-moderna">Leggi l’articolo</a></cite></blockquote>
+      </section>
+      <section class="soglia" data-muro="nero" data-dopo="anni60" data-colata id="t67">
+        <div class="palco">
+          <p class="cifra" aria-hidden="true">1967</p>
+          <div class="ritratto" data-scelte="dipinto-cg-315-autoritratto" style="--ex:57%;--ey:34%;--r:0.752"></div>
+          <div class="velo" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="folla" data-muro="anni60">
+        <div class="palco"><div class="fila">
+          <div class="testo"><p class="quando">1967 – 1969</p><h2>Umanità</h2><p>Nell’animo e nella mente dell’artista si fa strada la consapevolezza del dolore come fatto centrale nella vita dell’uomo.</p><p class="fonte">Dalla <a href="biografia.html">biografia</a></p></div>
+          <div class="gente" data-scelte="dipinto-cg-389-umanita dipinto-cg-461-figure-in-strada dipinto-cg-454-figure dipinto-cg-459-la-vedova dipinto-cg-466-immagini dipinto-cg-462-la-via dipinto-cg-455-umanita dipinto-cg-460-maternita dipinto-cg-391-figure"></div>
+        </div></div>
+      </section>
+      <section class="soglia" data-muro="notte" data-dopo="anni70" data-colata id="t70">
+        <div class="palco">
+          <p class="cifra" aria-hidden="true">1978</p>
+          <div class="ritratto" data-scelte="dipinto-cg-283-autoritratto-con-figure" style="--ex:58%;--ey:27%;--r:0.796"></div>
+          <div class="velo" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="abbracci" data-muro="anni70">
+        <div class="palco">
+          <div class="testo"><p class="quando">Anni 70</p><h2>Maternità</h2><p>È il titolo di 42 dipinti di questi anni, più di ogni altro.</p><a class="link" href="dipinti.html?periodo=Anni%2070">I 240 dipinti degli anni 70</a></div>
+          <div class="stretta" data-scelte="dipinto-cg-117-maternita dipinto-cg-311-maternita dipinto-cg-166-maternita dipinto-cg-312-maternita dipinto-cg-285-maternita dipinto-cg-441-maternita dipinto-cg-101-la-pieta dipinto-cg-431-maternita"></div>
+        </div>
+      </section>
+      <section class="parola-critica" data-muro="anni70">
+        <blockquote class="cit"><p>A me pare che Ferrini faccia da solo, che cammini da solo…</p><cite>Saverio Strati, 1978. <a href="critica.html#1978-ferrini">Leggi l’articolo</a></cite></blockquote>
+      </section>
+      <section class="volo" data-muro="anni80" id="t80" data-colata>
+        <div class="palco">
+          <div id="volo" role="group" aria-label="Dipinti degli anni 80"></div>
+          <div class="centro"><p class="quando">Anni 80</p><h2>L’urlo</h2><a class="link" href="dipinti.html?periodo=Anni%2080">I 151 dipinti degli anni 80</a></div>
+        </div>
+      </section>
+      <section class="parola-critica" data-muro="anni80">
+        <blockquote class="cit"><p>…un vagabondaggio avventuroso negli inferi di un interminabile confronto tra l’io e la realtà…</p><cite>Pietro Civitareale, 1982. <a href="critica.html#1982-tra-realta-ed-interiorita">Leggi l’articolo</a></cite></blockquote>
+      </section>
+      <section class="soglia" data-muro="sera" data-dopo="anni90" data-colata id="t90">
+        <div class="palco">
+          <p class="cifra" aria-hidden="true">1992</p>
+          <div class="ritratto" data-scelte="dipinto-cg-198-autoritratto" style="--ex:70%;--ey:22%;--r:0.933"></div>
+          <div class="velo" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="stanza ultima" data-muro="anni90">
+        <div class="testo"><p class="quando">Anni 90</p><h2>Sintesi umana</h2>
+          <p>L&#x27;ultima mostra personale si svolge nel 1992 al CEPAC di Prato con recensione di Elvio Natali.</p></div>
+        <div class="appunti dipinti scala" data-scelte="dipinto-cg-222-sintesi-umana dipinto-cg-8-maternita dipinto-cg-234-se-questo-e-un-uomo dipinto-cg-247-anna dipinto-cg-243-la-pieta dipinto-cg-303-figure-al-mare"></div>
+        <blockquote class="cit"><p>Egli si è tenuto stretto all’uomo, alla sua perenne litania di successi e insuccessi…</p><cite>Elvio Natali, 1992. <a href="critica.html#1992-mostra-antologica-di-dario-ferrini">Leggi l’articolo</a></cite></blockquote>
+        <a class="link" href="dipinti.html?periodo=Anni%2090">I 64 dipinti degli anni 90</a>
+      </section>
+      <section class="sguardo" data-muro="nero" data-colata>
+        <div class="palco"><h2 class="solo-voce">I suoi autoritratti, dal 1956 al 1992</h2><div class="volti"><figure class="volto" style="--w:250.0%;--x:-72.5%;--y:-23.3%"><span><img src="img/opere/grandi/dipinto-cp-sito-9613134-autoritratto.webp" width="400" height="481" loading="lazy" alt="Autoritratto, 1956"></span><figcaption>1956</figcaption></figure><figure class="volto" style="--w:200.0%;--x:-51.0%;--y:-0.1%"><span><img src="img/opere/grandi/dipinto-cg-180-autoritratto.webp" width="393" height="520" loading="lazy" alt="Autoritratto, 1958"></span><figcaption>1958</figcaption></figure><figure class="volto" style="--w:157.9%;--x:-25.0%;--y:-19.1%"><span><img src="img/opere/grandi/dipinto-cg-315-autoritratto.webp" width="391" height="520" loading="lazy" alt="Autoritratto, 1967"></span><figcaption>1967</figcaption></figure><figure class="volto" style="--w:157.9%;--x:-25.0%;--y:-34.7%"><span><img src="img/opere/grandi/dipinto-cg-316-autoritratto.webp" width="384" height="520" loading="lazy" alt="Autoritratto, 1968"></span><figcaption>1968</figcaption></figure><figure class="volto" style="--w:125.0%;--x:-8.8%;--y:-2.9%"><span><img src="img/opere/grandi/dipinto-cp-sito-515876-autoritratto-omaggio-a-van-gogh.webp" width="394" height="520" loading="lazy" alt="Autoritratto (omaggio a Van Gogh), 1977"></span><figcaption>1977</figcaption></figure><figure class="volto" style="--w:214.3%;--x:-59.3%;--y:-20.1%"><span><img src="img/opere/grandi/dipinto-cg-283-autoritratto-con-figure.webp" width="414" height="520" loading="lazy" alt="Autoritratto con figure, 1978"></span><figcaption>1978</figcaption></figure><figure class="volto" style="--w:90.9%;--x:10.5%;--y:7.4%"><span><img src="img/opere/grandi/dipinto-cg-324-autoritratto.webp" width="439" height="520" loading="lazy" alt="Autoritratto, 1988"></span><figcaption>1988</figcaption></figure><figure class="volto" style="--w:176.5%;--x:-40.9%;--y:-20.9%"><span><img src="img/opere/grandi/dipinto-cg-37-autoritratto.webp" width="399" height="520" loading="lazy" alt="Autoritratto, 1991"></span><figcaption>1991</figcaption></figure><figure class="volto" style="--w:157.9%;--x:-45.5%;--y:8.9%"><span><img src="img/opere/grandi/dipinto-cg-198-autoritratto.webp" width="485" height="520" loading="lazy" alt="Autoritratto, 1992"></span><figcaption>1992</figcaption></figure><figure class="volto" style="--w:176.5%;--x:-32.1%;--y:-14.3%"><span><img src="img/opere/grandi/dipinto-cg-400-autoritratto.webp" width="386" height="520" loading="lazy" alt="Autoritratto, 1992"></span><figcaption>1992</figcaption></figure></div></div>
+      </section>
+      <section class="fine" data-muro="nero"><p>Muore a Firenze nel 1993.</p><a class="link" href="dipinti.html?tema=Autoritratti">Tutti gli autoritratti</a></section>
+    </div>
+    <section class="due" id="dopo-il-viaggio" tabindex="-1" data-muro="rosso" data-colata>
       <div><h2>Mostre</h2><blockquote class="cit"><p>&quot; Speriamo che le mie piccole cose parlino per me, naturalmente che parlino bene&quot;</p><cite>Dario Ferrini, maggio 1945</cite></blockquote><a class="link" href="mostre.html">Personali e collettive</a></div>
       <div><h2>Critica</h2><p class="critici">Hanno parlato di lui... Umberto Baldini, Orazio Barbieri, Stefano Benedetti, Giuse Benignetti, Leonardo Borgese, Enrico Buda, Pietro Civitareale, G.Colacicchi, R.De Martino, Ignazio Delogu, Renzo Federici, Silvano Giannelli, G.Grazzini, Mario Lepore, Elvio Natali, Angelo Majorino Adducchio, Mario Novi, Tommaso Paloscia, Alessandro Parronchi, Renzo Pagliai, Angelo Spinillo, Saverio Strati</p><a class="link" href="critica.html">Critica e recensioni</a></div>
     </section>
+    <section class="appesi" data-muro="nero"><div class="testa"><h2>Dipinti</h2><a class="link" href="dipinti.html">Tutti i 548 dipinti</a></div>
+      <div class="temi"><a data-muro="ocra" href="dipinti.html?tema=Ritratti%20e%20figure" style="--r:0.848"><img src="img/opere/grandi/dipinto-cg-389-umanita.webp" width="441" height="520" loading="lazy" alt=""><span><b>Ritratti e figure</b> 426</span></a><a data-muro="rosso" href="dipinti.html?tema=Autoritratti" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-145-autoritratto.webp" width="447" height="520" loading="lazy" alt=""><span><b>Autoritratti</b> 18</span></a><a data-muro="blu" href="dipinti.html?tema=Paesaggi%20e%20nature%20morte" style="--r:0.860"><img src="img/opere/grandi/dipinto-cg-197-la-ciminiera.webp" width="447" height="520" loading="lazy" alt=""><span><b>Paesaggi e nature morte</b> 74</span></a><a data-muro="verde" href="dipinti.html?tema=Astratti" style="--r:1.182"><img src="img/opere/grandi/dipinto-cg-344-paesaggio-informale.webp" width="520" height="440" loading="lazy" alt=""><span><b>Astratti</b> 31</span></a></div>
+    </section>
+    <section class="disegni" data-muro="carta" data-colata>
+      <div class="testa"><h2>Disegni</h2><a class="link" href="disegni.html">Tutti i 290 disegni</a></div>
+      <div class="scala" data-opere="disegni" data-home></div>
+    </section>
+    <section class="invito" data-muro="verde" data-colata>
+      <h2>Hai un suo quadro?</h2>
+      <div><p>Se hai un dipinto o un disegno di Dario Ferrini, una foto e i dati che conosci aiutano a completare il catalogo.</p><a class="link" href="contatti.html#hai-un-suo-quadro">Come segnalarlo</a></div>
+    </section>
   </main>
-  <footer>
-    <a class="nome" href="index.html">Dario Ferrini</a>
+  <footer data-muro="nero" data-colata>
+    <a class="nome firma" href="index.html">Dario Ferrini</a>
     <ul><li><a href="biografia.html">Biografia</a></li><li><a href="opere.html">Opere</a></li><li><a href="mostre.html">Mostre</a></li><li><a href="critica.html">Critica</a></li><li><a href="contatti.html">Contatti</a></li></ul>
     <a href="mailto:g.ferrini@libero.it">g.ferrini@libero.it</a>
     <p class="diritti">© Dario Ferrini, tutti i diritti riservati</p>
   </footer>
   <script src="js/opere.js"></script>
+  <script src="js/tinte.js"></script>
+  <script src="js/tele.js"></script>
   <script src="js/sito.js"></script>
+  <script src="js/effetti.js"></script>
+  <script src="js/viaggio.js"></script>
 </body>
 </html>

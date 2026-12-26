@@ -17,10 +17,12 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/carattere.css">
   <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/effetti.css">
+  <script>try{if(sessionStorage.sipario&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.style.setProperty("--sipario",sessionStorage.sipario);document.documentElement.classList.add("arriva")}}catch(e){}</script>
 </head>
-<body>
+<body data-pagina="contatti">
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header id="testata">
+  <header id="testata" data-muro="parete">
     <a class="nome" href="index.html">Dario Ferrini</a>
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principale"><ul>
@@ -33,19 +35,32 @@
     </ul></nav>
   </header>
   <main id="contenuto">
-    <section class="vita">
+    <section class="vita parete" data-muro="parete">
       <figure><img src="img/pagine/donne-1976.webp" width="400" height="529" alt="Donne, 1976, dipinto"><figcaption>&quot;Donne&quot;, 1976 - Olio su tela</figcaption></figure>
       <div><h1>Contatti</h1>
       <p class="recapito"><a href="mailto:g.ferrini@libero.it">g.ferrini@libero.it</a></p>
       <p class="recapito"><a href="http://www.firenzeart.it/">http://www.firenzeart.it/</a></p></div>
     </section>
+  <section class="segnala" id="hai-un-suo-quadro" data-muro="verde" data-colata>
+      <div><h2>Hai un suo quadro?</h2>
+      <p>Se hai un dipinto o un disegno di Dario Ferrini puoi aiutare a completare il catalogo. Servono poche cose:</p></div>
+      <div><ul>
+        <li>una foto dell’opera intera, scattata dritta e con luce naturale</li>
+        <li>una foto della firma e una del retro, se ci sono scritte o etichette</li>
+        <li>titolo, anno, tecnica e misure, se li conosci</li>
+      </ul>
+      <p>L’email si apre già pronta: aggiungi le foto e completa quello che sai.</p>
+      <p class="vie"><a class="link" href="mailto:g.ferrini@libero.it?subject=Ho%20un%27opera%20di%20Dario%20Ferrini&amp;body=Buongiorno%2C%0D%0Aho%20un%27opera%20di%20Dario%20Ferrini%20e%20vorrei%20segnalarla%20per%20il%20catalogo.%0D%0A%0D%0ATitolo%20%28se%20lo%20conosci%29%3A%20%0D%0AAnno%20%28se%20%C3%A8%20scritto%20sul%20quadro%29%3A%20%0D%0ATecnica%3A%20%0D%0AMisure%20in%20cm%3A%20%0D%0AScritte%20o%20etichette%20sul%20retro%3A%20%0D%0A%0D%0AAllego%20le%20foto%3A%20davanti%2C%20firma%20e%20retro.%0D%0A%0D%0AGrazie">Scrivi e manda le foto</a><button type="button" class="salto" data-copia>Copia indirizzo email</button></p></div>
+    </section>
   </main>
-  <footer>
-    <a class="nome" href="index.html">Dario Ferrini</a>
+  <footer data-muro="nero" data-colata>
+    <a class="nome firma" href="index.html">Dario Ferrini</a>
     <ul><li><a href="biografia.html">Biografia</a></li><li><a href="opere.html">Opere</a></li><li><a href="mostre.html">Mostre</a></li><li><a href="critica.html">Critica</a></li><li><a href="contatti.html">Contatti</a></li></ul>
     <a href="mailto:g.ferrini@libero.it">g.ferrini@libero.it</a>
     <p class="diritti">© Dario Ferrini, tutti i diritti riservati</p>
   </footer>
+  <script src="js/tinte.js"></script>
   <script src="js/sito.js"></script>
+  <script src="js/effetti.js"></script>
 </body>
 </html>

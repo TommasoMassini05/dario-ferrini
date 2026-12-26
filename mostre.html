@@ -17,10 +17,12 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/carattere.css">
   <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/effetti.css">
+  <script>try{if(sessionStorage.sipario&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.style.setProperty("--sipario",sessionStorage.sipario);document.documentElement.classList.add("arriva")}}catch(e){}</script>
 </head>
-<body>
+<body data-pagina="mostre">
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header id="testata">
+  <header id="testata" data-muro="rosso">
     <a class="nome" href="index.html">Dario Ferrini</a>
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principale"><ul>
@@ -33,11 +35,11 @@
     </ul></nav>
   </header>
   <main id="contenuto">
-    <section class="vita">
+    <section class="vita" data-muro="rosso">
       <figure><img src="img/pagine/mostre-autoritratto.webp" width="697" height="900" alt="Autoritratto, disegno a colori"><figcaption>&quot;Autoritratto&quot;, colori - 24 x 33</figcaption></figure>
       <div><h1>Mostre</h1><blockquote class="cit"><p>&quot; Speriamo che le mie piccole cose parlino per me, naturalmente che parlino bene&quot;</p><cite>Dario Ferrini, maggio 1945</cite></blockquote><p><a class="link" href="#personali">Personali</a> <a class="link" href="#collettive">Collettive</a></p></div>
     </section>
-    <section class="due">
+    <section class="due" data-muro="nero" data-colata>
       <div id="personali"><h2>Mostre personali</h2><ul class="voci anni">
         <li><span>Galleria “Vigna Nuova” – Firenze</span><b>1951, 1954, 1956, 1963</b></li>
         <li><span>Saletta del “Fiorino” a Firenze: Unione Fiorentina</span><b>1955</b></li>
@@ -84,12 +86,14 @@
       </ul></div>
     </section>
   </main>
-  <footer>
-    <a class="nome" href="index.html">Dario Ferrini</a>
+  <footer data-muro="nero" data-colata>
+    <a class="nome firma" href="index.html">Dario Ferrini</a>
     <ul><li><a href="biografia.html">Biografia</a></li><li><a href="opere.html">Opere</a></li><li><a href="mostre.html">Mostre</a></li><li><a href="critica.html">Critica</a></li><li><a href="contatti.html">Contatti</a></li></ul>
     <a href="mailto:g.ferrini@libero.it">g.ferrini@libero.it</a>
     <p class="diritti">© Dario Ferrini, tutti i diritti riservati</p>
   </footer>
+  <script src="js/tinte.js"></script>
   <script src="js/sito.js"></script>
+  <script src="js/effetti.js"></script>
 </body>
 </html>

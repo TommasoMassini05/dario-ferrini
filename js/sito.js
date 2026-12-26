@@ -1,7 +1,9 @@
-// Parete che scorre, gallerie, filtri, recensioni, vista a schermo intero e menu.
+// Parete della Home, gallerie, filtri, recensioni, vista a schermo intero e menu.
 // Le opere sono elencate in js/opere.js.
 {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+
+  const richiesto = new URLSearchParams(location.search).get('opera');
 
   // Menu su schermi piccoli
   const mb = $('#menu-btn'), nav = $('#menu');
@@ -50,51 +52,27 @@
     g.append(...elenco.map(o => scheda(o, disegni ? 'disegno' : 'dipinto')));
   });
 
-  // Parete della Home: dipinti scelti a caso, che scorrono da soli.
-  // SECONDI: quanto resta fermo ogni dipinto.
+  // Parete della Home: i dipinti elencati in js/tele.js, uno alla volta.
+  // SECONDI: quanto resta ogni dipinto.
   const parete = $('#scorri');
   if (parete) {
-    const SECONDI = 5;
-    const lato = o => Math.max(o.larghezza, o.larghezza * o.h / o.w);
-    const adatti = DIPINTI.filter(o => !o.copia && lato(o) >= 45 && lato(o) <= 106);
-    let mazzo = [], ora = -1, fermo = matchMedia('(prefers-reduced-motion:reduce)').matches, attesa = 0, moto = 0, sopra = false, visibile = true;
-    const calma = fermo, targa = $('#targa'), tasto = $('#ferma'), disegno = $('path', tasto);
-    const pesca = () => {
-      if (!mazzo.length) mazzo = [...adatti].sort(() => Math.random() - .5);
-      return mazzo.pop();
-    };
-    const aggiungi = n => { while (n--) {
-      const f = scheda(pesca(), 'dipinto'), i = $('img', f);
-      f.style.setProperty('--r', f.dati.w / f.dati.h); i.src = f.dataset.grande; i.loading = parete.children.length < 5 ? 'eager' : 'lazy'; i.draggable = false;
-      parete.append(f);
-    } };
-    parete.replaceChildren(); aggiungi(8);
-    const centro = f => f.offsetLeft + f.offsetWidth / 2 - parete.clientWidth / 2;
-    const segna = i => {
-      if (i === ora) return;
-      ora = i;
-      [...parete.children].forEach((f, k) => f.classList.toggle('attivo', k === i));
-      targa.replaceChildren(...[...$('figcaption', parete.children[i]).childNodes].map(n => n.cloneNode(true)));
-      if (i > parete.children.length - 5) aggiungi(5);
-    };
-    const piuVicino = () => {
-      let m = 0, d = 1e9;
-      [...parete.children].forEach((f, k) => { const x = Math.abs(centro(f) - parete.scrollLeft); if (x < d) { d = x; m = k; } });
-      return m;
-    };
-    const smetti = () => { cancelAnimationFrame(moto); moto = 0; parete.style.scrollSnapType = ''; };
+    const SECONDI = 7;
+    const resto = TELE.slice(1).sort(() => Math.random() - .5);
+    const figure = [TELE[0], ...resto].map((t, k) => {
+      const f = scheda(DIPINTI.find(o => o.file === t.file), 'dipinto'), i = $('img', f);
+      i.src = f.dataset.grande; i.loading = k ? 'lazy' : 'eager'; i.draggable = false; f.tela = t;
+      f.style.setProperty('--r', f.dati.w / f.dati.h);
+      return f;
+    });
+    parete.replaceChildren(...figure);
+    let ora = -1, attesa = 0, fermo = matchMedia('(prefers-reduced-motion:reduce)').matches, sopra = false, visibile = true;
+    const targa = $('#targa'), tasto = $('#ferma'), disegno = $('path', tasto), radice = document.documentElement;
     const vai = i => {
-      i = Math.max(0, Math.min(i, parete.children.length - 1));
-      smetti();
-      const da = parete.scrollLeft, a = centro(parete.children[i]), t0 = performance.now(), durata = 1200;
-      if (calma) { parete.scrollLeft = a; segna(i); return; }
-      parete.style.scrollSnapType = 'none';
-      const passo = t => {
-        const x = Math.min(1, Math.max(0, (t - t0) / durata)), y = x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
-        parete.scrollLeft = da + (a - da) * y;
-        if (x < 1) moto = requestAnimationFrame(passo); else smetti();
-      };
-      moto = requestAnimationFrame(passo); segna(i);
+      ora = (i + figure.length) % figure.length;
+      const f = figure[ora];
+      figure.forEach((x, k) => { x.classList.toggle('attivo', k === ora); x.inert = k !== ora; });
+      targa.replaceChildren(...[...$('figcaption', f).childNodes].map(n => n.cloneNode(true)));
+      radice.style.setProperty('--parete', f.tela.muro); radice.style.setProperty('--parete-testo', f.tela.testo); radice.style.setProperty('--parete-titolo', f.tela.titolo);
     };
     const conta = () => { clearInterval(attesa); attesa = setInterval(() => {
       if (!fermo && !sopra && visibile && !document.hidden && !$('dialog[open]')) vai(ora + 1);
@@ -110,13 +88,28 @@
     parete.addEventListener('pointerleave', () => { sopra = false; });
     parete.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) sopra = true; });
     parete.addEventListener('focusout', () => { sopra = false; });
-    ['touchstart', 'wheel'].forEach(t => parete.addEventListener(t, () => { smetti(); conta(); }, { passive: true }));
-    parete.addEventListener('scroll', () => { if (!moto) segna(piuVicino()); }, { passive: true });
     new IntersectionObserver(v => { visibile = v[0].isIntersecting; }).observe(parete);
-    let largo = '';
-    new ResizeObserver(() => { const m = parete.clientWidth + 'x' + parete.clientHeight; if (m !== largo) { largo = m; smetti(); parete.scrollLeft = centro(parete.children[Math.max(ora, 0)]); } }).observe(parete);
-    segna(2); parete.scrollLeft = centro(parete.children[2]);
+    vai(0);
     $('.comandi').hidden = false; stato(); conta();
+  }
+
+  // Opere scelte a mano: <div data-scelte="dipinto-cg-389-umanita disegno-...">, con i nomi dei file senza .webp
+  $$('[data-scelte]').forEach(g => {
+    g.append(...g.dataset.scelte.split(/\s+/).map(c => {
+      const disegno = c.startsWith('disegno'), o = (disegno ? DISEGNI : DIPINTI).find(x => x.file === c + '.webp');
+      if (!o) return '';
+      const f = scheda(o, disegno ? 'disegno' : 'dipinto');
+      f.style.setProperty('--r', o.w / o.h);
+      if (!g.matches('.scala')) $('img', f).src = f.dataset.grande;
+      return f;
+    }));
+  });
+
+  // Volo tra i dipinti (Home): opere degli anni 80 a distanza regolare. L'ultima è "L'urlo (omaggio a Munch)".
+  const volo = $('#volo');
+  if (volo) {
+    const urlo = DIPINTI.find(o => /^L'urlo/.test(o.titolo)), adatti = DIPINTI.filter(o => !o.copia && o.periodo === 'Anni 80' && o !== urlo), n = matchMedia('(max-width:820px)').matches ? 20 : 30;
+    volo.append(...Array.from({ length: n }, (_, k) => scheda(adatti[Math.floor((k + .5) * adatti.length / n)], 'dipinto')), scheda(urlo, 'dipinto'));
   }
 
   // Filtri: pulsanti per il tema, menu a tendina per tutto il resto
@@ -131,6 +124,7 @@
       opere.forEach(o => {
         o.hidden = Object.entries(scelte).some(([k, v]) => v && ![o.dati[k]].flat().includes(v)) || !parole.every(p => o.testo.includes(p));
       });
+      dispatchEvent(new Event('filtrate'));
       const n = opere.filter(o => !o.hidden).length;
       $('#conta').textContent = n + (n === 1 ? ' opera' : ' opere');
       $('#vuoto').hidden = n > 0;
@@ -175,6 +169,7 @@
       document.title = lettura ? $('h1', s).textContent + ' - ' + titolo : titolo;
       const torna = s.id === 'recensioni' && prima;
       scrollTo({ top: torna ? altezza : 0, behavior: 'instant' });
+      dispatchEvent(new CustomEvent('schermata', { detail: s }));
       if (!avvio) (torna && $('a[href="#' + prima + '"]', s) || s).focus({ preventScroll: true });
       prima = lettura ? s.id : '';
     };
@@ -185,6 +180,28 @@
     addEventListener('load', () => setTimeout(() => scrollTo({ top: 0, behavior: 'instant' })));
   }
 
+  // Copia dell'indirizzo email, per chi non ha un programma di posta
+  const EMAIL = 'g.ferrini@libero.it';
+  const copia = async b => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(EMAIL); } catch {
+      const a = crea('textarea', { readonly: '' }); a.value = EMAIL; b.after(a); a.select(); ok = document.execCommand('copy'); a.remove(); b.focus();
+    }
+    const prima = b.dataset.testo || (b.dataset.testo = b.textContent);
+    b.textContent = (ok ? 'Copiato: ' : 'Scrivi a ') + EMAIL;
+    clearTimeout(b.torna); b.torna = setTimeout(() => { b.textContent = prima; }, 6000);
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) copia(b); });
+
+  // Email già scritta per chiedere di un'opera, con il link che la apre direttamente
+  const SITO = 'https://tommasomassini05.github.io/dario-ferrini/';
+  const richiesta = o => {
+    const nome = '"' + o.titolo + '"', dati = [o.anno, o.tecnica.toLowerCase(), o.misure].filter(Boolean).join(', ');
+    const pagina = o.file.startsWith('disegno') ? 'disegni.html' : 'dipinti.html';
+    const testo = ['Buongiorno,', "ho visto sul sito l'opera " + nome + (dati ? ' (' + dati + ')' : '') + ' e vorrei avere qualche informazione in più.', '', 'Link: ' + SITO + pagina + '?opera=' + encodeURIComponent(o.file.replace('.webp', '')), '', 'Grazie'].join('\r\n');
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Informazioni su ' + nome + (o.anno ? ', ' + o.anno : '')) + '&body=' + encodeURIComponent(testo);
+  };
+
   // Vista a schermo intero, per opere e recensioni
   if ($('.opera')) {
     const bott = (c, t, d) => {
@@ -194,10 +211,11 @@
     };
     const img = crea('img', { alt: '' }), did = crea('p', { 'aria-live': 'polite' }), foglio = crea('div', { class: 'foglio', tabindex: '-1' }, img);
     const chiudi = bott('chiudi', 'Chiudi', 'm5 5 14 14M19 5 5 19'), prec = bott('prec', 'Indietro', 'M15 4 7 12l8 8'), succ = bott('succ', 'Avanti', 'm9 4 8 8-8 8'), quale = crea('span', { class: 'quale' });
-    const vista = crea('dialog', { id: 'vista', 'aria-label': 'Immagine a schermo intero' }, quale, chiudi, foglio, prec, did, succ);
+    const scrivi = crea('a', { class: 'link' }, "Chiedi di quest'opera"), chiedi = crea('div', { class: 'chiedi' }, scrivi, crea('button', { type: 'button', class: 'salto', 'data-copia': '', 'aria-live': 'polite' }, 'Copia indirizzo email'));
+    const vista = crea('dialog', { id: 'vista', 'aria-label': 'Immagine a schermo intero' }, quale, chiudi, foglio, prec, did, chiedi, succ);
     document.body.append(vista);
     let serie = [], pos = 0, origine = null;
-    const mostra = i => {
+    const mostra = (i, verso = 0) => {
       pos = (i + serie.length) % serie.length;
       const o = serie[pos];
       img.src = o.dataset.grande; img.alt = $('img', o).alt; foglio.scrollTop = 0;
@@ -208,15 +226,24 @@
       // prepara le immagini vicine, così scorrono senza attese
       [1, -1].forEach(k => { new Image().src = serie[(pos + k + serie.length) % serie.length].dataset.grande; });
       foglio.classList.toggle('copia', !!(o.dati && o.dati.copia));
+      vista.style.setProperty('--vista', o.dati && typeof TINTE !== 'undefined' && TINTE[o.dati.file] ? '#' + TINTE[o.dati.file] : '');
+      chiedi.hidden = !o.dati;
+      if (o.dati) scrivi.href = richiesta(o.dati);
+      if (verso) vista.dispatchEvent(new CustomEvent('cambia', { detail: verso }));
     };
-    $$('.opera button').forEach(b => b.addEventListener('click', () => {
+    const apri = b => {
       const o = b.closest('.opera'), g = o.parentElement;
       serie = $$('.opera', g).filter(x => !x.hidden); origine = b;
       vista.classList.toggle('lettura', g.classList.contains('fogli'));
       mostra(serie.indexOf(o)); vista.showModal();
-    }));
-    prec.addEventListener('click', () => mostra(pos - 1));
-    succ.addEventListener('click', () => mostra(pos + 1));
+      vista.dispatchEvent(new CustomEvent('apre', { detail: o }));
+    };
+    document.addEventListener('click', e => { const b = e.target.closest('.opera button'); if (b) apri(b); });
+    // Link diretto a un'opera: dipinti.html?opera=dipinto-cg-389-umanita
+    const diretta = richiesto && $$('.galleria .opera').find(o => o.dati.file === richiesto + '.webp');
+    if (diretta) { diretta.scrollIntoView({ block: 'center' }); apri($('button', diretta)); }
+    prec.addEventListener('click', () => mostra(pos - 1, -1));
+    succ.addEventListener('click', () => mostra(pos + 1, 1));
     chiudi.addEventListener('click', () => vista.close());
     foglio.addEventListener('click', e => { if (e.target === foglio) vista.close(); });
     vista.addEventListener('close', () => { if (origine) origine.focus(); });
@@ -226,11 +253,11 @@
     foglio.addEventListener('touchend', e => {
       if (x0 === null || (window.visualViewport && visualViewport.scale > 1.05)) return;
       const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) mostra(pos + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) mostra(pos + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     });
     vista.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') mostra(pos - 1);
-      if (e.key === 'ArrowRight') mostra(pos + 1);
+      if (e.key === 'ArrowLeft') mostra(pos - 1, -1);
+      if (e.key === 'ArrowRight') mostra(pos + 1, 1);
     });
   }
 }

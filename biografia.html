@@ -18,10 +18,12 @@
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/carattere.css">
   <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/effetti.css">
+  <script>try{if(sessionStorage.sipario&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.style.setProperty("--sipario",sessionStorage.sipario);document.documentElement.classList.add("arriva")}}catch(e){}</script>
 </head>
-<body>
+<body data-pagina="biografia">
   <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header id="testata">
+  <header id="testata" data-muro="nero">
     <a class="nome" href="index.html">Dario Ferrini</a>
     <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" aria-label="Menu principale"><ul>
@@ -34,7 +36,7 @@
     </ul></nav>
   </header>
   <main id="contenuto">
-    <section class="vita intera">
+    <section data-muro="nero" class="vita intera">
       <img src="img/pagine/biografia.webp" width="254" height="304" alt="Fotografia in bianco e nero">
       <div><h1>Biografia</h1>
       <p>Nasce a Reggello (Firenze) il 9 Novembre 1915.</p>
@@ -60,12 +62,14 @@
       </div>
     </section>
   </main>
-  <footer>
-    <a class="nome" href="index.html">Dario Ferrini</a>
+  <footer data-muro="nero" data-colata>
+    <a class="nome firma" href="index.html">Dario Ferrini</a>
     <ul><li><a href="biografia.html">Biografia</a></li><li><a href="opere.html">Opere</a></li><li><a href="mostre.html">Mostre</a></li><li><a href="critica.html">Critica</a></li><li><a href="contatti.html">Contatti</a></li></ul>
     <a href="mailto:g.ferrini@libero.it">g.ferrini@libero.it</a>
     <p class="diritti">© Dario Ferrini, tutti i diritti riservati</p>
   </footer>
+  <script src="js/tinte.js"></script>
   <script src="js/sito.js"></script>
+  <script src="js/effetti.js"></script>
 </body>
 </html>
