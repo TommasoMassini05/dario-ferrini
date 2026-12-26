@@ -194,7 +194,7 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) copia(b); });
 
   // Email già scritta per chiedere di un'opera, con il link che la apre direttamente
-  const SITO = 'https://tommasomassini05.github.io/dario-ferrini/';
+  const SITO = 'https://darioferrini.it/';
   const richiesta = o => {
     const nome = '"' + o.titolo + '"', dati = [o.anno, o.tecnica.toLowerCase(), o.misure].filter(Boolean).join(', ');
     const pagina = o.file.startsWith('disegno') ? 'disegni.html' : 'dipinti.html';
